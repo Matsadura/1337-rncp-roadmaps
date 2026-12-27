@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1337 Outer-Core &amp; RNCP Roadmaps · Supervisor Slot Planner</title>
+  <meta name="description" content="Verified 1337 / 42 outer-core RNCP 6 & 7 roadmaps, interactive 4-month Supervisor XP slot calculator, live GCC rule checker, and full piscine XP breakdowns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">1337</span>
+        <div>
+          <div class="brand-title">RNCP &amp; Supervisor Roadmaps</div>
+          <div class="brand-sub">Verified against GCC &amp; 1337 Intra (campus 21 · cursus 21)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="#roadmaps" class="nav-link">Roadmaps</a>
+        <a href="#piscines" class="nav-link">Piscines</a>
+        <a href="#gotchas" class="nav-link">Rules &amp; Gotchas</a>
+        <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle color theme" title="Toggle Light / Dark theme">☀️ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill pill-accent">42cursus Outer Core · 4-Month Supervisor Slot Compliant</span>
+        <h1>Plan Every 4-Month Slot &amp; Validate Your RNCP Certification</h1>
+        <p>
+          Four distinct, prerequisite-verified outer-core roadmaps for <strong>RNCP 6</strong> and <strong>RNCP 7</strong>.
+          Every campus slot clears the <strong>+56,485 XP</strong> (and strict <strong>+58,275 XP</strong>) Supervisor bar
+          at <strong>100% base XP</strong>—with zero reliance on 125% bonuses.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-label">Supervisor Slot Target</div>
+          <div class="stat-value mono">+56,485 XP</div>
+          <div class="stat-meta">every 120 days (~470.7 XP/day)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Logtime &amp; Evals / Slot</div>
+          <div class="stat-value mono">400h · 3 Evals</div>
+          <div class="stat-meta">~25h/week on campus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">RNCP 6 / RNCP 7 Levels</div>
+          <div class="stat-value mono">Lvl 17 · Lvl 21</div>
+          <div class="stat-meta">263,508 XP · 457,632 XP</div>
+        </div>
+        <div class="stat-card stat-card-warn">
+          <div class="stat-label">Hard Intra Rule</div>
+          <div class="stat-value">WE II Last</div>
+          <div class="stat-meta">WE II blocks new campus projects</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulator Controls -->
+    <section class="panel controls-panel" aria-label="XP & Supervisor Simulator Controls">
+      <div class="panel-header">
+        <div>
+          <h2>Baseline &amp; Bonus Simulator</h2>
+          <p class="muted">Adjust your starting XP, internship credit, or bonus assumptions to see live recalculations across all slots.</p>
+        </div>
+        <div class="controls-header-actions">
+          <div class="segmented" role="group" aria-label="Progress calculation mode">
+            <button id="modePlanned" class="seg-btn active" type="button">Full Roadmap Preview</button>
+            <button id="modeChecked" class="seg-btn" type="button">My Checked Progress</button>
+          </div>
+          <button id="resetProgress" class="btn btn-ghost btn-sm" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <label class="field">
+          <span>Starting XP (Pre-WE I)</span>
+          <input id="startXPInput" type="number" min="0" max="457632" step="500" value="124258" />
+          <small id="startLevelHint" class="mono muted">Level 11.99</small>
+        </label>
+
+        <label class="field">
+          <span>Work Experience I (+42,000 XP)</span>
+          <select id="we1Select">
+            <option value="42000" selected>Included (+42,000 XP · 100%)</option>
+            <option value="0">Not included (+0 XP)</option>
+          </select>
+          <small id="postWe1Hint" class="mono muted">Post-WE I: 166,258 XP (Lvl 13.85)</small>
+        </label>
+
+        <label class="field">
+          <span>Supervisor Slot Pace</span>
+          <select id="slotPaceSelect">
+            <option value="56485" selected>Standard (+56,485 XP / 4-mo slot)</option>
+            <option value="58275">Strict 5-Slot (+58,275 XP / 4-mo slot)</option>
+          </select>
+          <small class="muted">Checked cumulatively per slot</small>
+        </label>
+
+        <label class="field">
+          <span>Project Score Multiplier</span>
+          <select id="gradeMultSelect">
+            <option value="1.0" selected>100% Base XP (Conservative)</option>
+            <option value="1.1">110% Avg Grade</option>
+            <option value="1.25">125% Full Bonus</option>
+          </select>
+          <small class="muted">Applies to campus projects only</small>
+        </label>
+
+        <label class="field">
+          <span>Coalition Bonus</span>
+          <select id="coalitionSelect">
+            <option value="1.0" selected>0% (None)</option>
+            <option value="1.042">+4.2% Coalition Boost</option>
+            <option value="1.063">+6.3% Coalition Boost</option>
+          </select>
+          <small class="muted">Supervisor counts coalition XP</small>
+        </label>
+      </div>
+    </section>
+
+    <!-- Roadmap Tabs & Content -->
+    <section id="roadmaps" class="section">
+      <div class="tabs-bar" id="roadmapTabs" role="tablist" aria-label="RNCP Roadmap Paths"></div>
+
+      <div id="roadmapSummary" class="roadmap-banner"></div>
+
+      <div class="roadmap-layout">
+        <!-- Left: Slot Cards -->
+        <div id="slotsContainer" class="slots-col"></div>
+
+        <!-- Right: Live GCC Checker & Swaps -->
+        <aside class="sidebar-col">
+          <div class="panel sticky-panel">
+            <div class="panel-header compact">
+              <div>
+                <h3>Live GCC Rule Checker</h3>
+                <p id="gccModeSubtitle" class="muted small">Showing full roadmap verification</p>
+              </div>
+              <span id="gccOverallBadge" class="badge badge-pass">ALL PASS</span>
+            </div>
+
+            <div id="gccLevelBox" class="level-box"></div>
+            <ul id="gccChecklist" class="checklist"></ul>
+
+            <div class="divider"></div>
+            <h4 class="subhead">Alternative Swaps &amp; Upgrades</h4>
+            <div id="swapsList" class="swaps-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Verified Piscines Section -->
+    <section id="piscines" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Verified Outer-Core Piscines &amp; Module Chains</h2>
+          <p class="muted">
+            Every parent piscine is <strong>Solo, 0 XP</strong>. Click a card to inspect each sequential Solo child day's exact XP, verified from official 1337 Intra <code>subject.pdf</code> files.
+          </p>
+        </div>
+        <div class="pill mono">All Child Modules: Solo · 1d Max / 2d Eval*</div>
+      </div>
+      <div id="piscinesGrid" class="piscines-grid"></div>
+    </section>
+
+    <!-- Rules & Gotchas -->
+    <section id="gotchas" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Critical Intra, GCC &amp; Supervisor Rules</h2>
+          <p class="muted">High-impact edge cases verified directly on 1337 Intra (campus 21) and GCC.</p>
+        </div>
+      </div>
+      <div id="gotchasGrid" class="gotchas-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>1337 Outer-Core &amp; RNCP Roadmap Planner · Verified against GCC &amp; 42 Intra (campus 21, cursus 21)</span>
+      <span class="mono muted">Progress saved locally in your browser</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
