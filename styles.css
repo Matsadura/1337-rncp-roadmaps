@@ -326,27 +326,24 @@ code {
 }
 
 .toolbar-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
 }
 
 .param-group {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  flex-wrap: wrap;
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
 }
 
 .param {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  min-width: 132px;
-  flex: 1 1 132px;
+  min-width: 0;
 }
 
 .param-label {
@@ -357,6 +354,7 @@ code {
   font-size: 11px;
   font-weight: 500;
   color: var(--text-3);
+  white-space: nowrap;
 }
 
 .param-label em {
@@ -506,10 +504,11 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-3);
+  white-space: nowrap;
 }
 
 .track-tab.active .track-tab-code {
@@ -1376,6 +1375,18 @@ code {
 }
 
 /* Responsive */
+@media (max-width: 1080px) {
+  .toolbar-row {
+    grid-template-columns: 1fr;
+  }
+  .param-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .toolbar-actions {
+    justify-content: space-between;
+  }
+}
+
 @media (max-width: 1020px) {
   .overview-grid, .workspace-grid {
     grid-template-columns: 1fr;
@@ -1395,6 +1406,9 @@ code {
 }
 
 @media (max-width: 760px) {
+  .param-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .shell {
     padding: 0 16px;
   }

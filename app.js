@@ -155,17 +155,20 @@
       });
     });
 
-    const maxXP = Math.max(
-      rm.targetXP * 1.06,
-      ...points.map((p) => Math.max(p.xp, p.sup))
+    const rawMax = Math.max(
+      rm.targetXP * 1.12,
+      ...points.map((p) => Math.max(p.xp, p.sup) * 1.08)
     );
-    const minXP = Math.max(0, Math.floor((postWe1XP * 0.85) / 50000) * 50000);
-    const spanY = Math.max(50000, maxXP - minXP);
+    const maxXP = Math.ceil(rawMax / 50000) * 50000;
+    const minXP = Math.max(0, Math.floor((postWe1XP * 0.78) / 50000) * 50000);
+    const spanY = Math.max(100000, maxXP - minXP);
 
-    const xOf = (i) => pad.left + (i / Math.max(1, points.length - 1)) * plotW;
+    const xInset = 22;
+    const xOf = (i) =>
+      pad.left + xInset + (i / Math.max(1, points.length - 1)) * (plotW - xInset * 2);
     const yOf = (val) => pad.top + plotH - ((val - minXP) / spanY) * plotH;
 
-    // Horizontal grid lines (4 ticks)
+    // Horizontal grid lines (4 clean ticks)
     let gridHtml = "";
     const ticks = 4;
     for (let i = 0; i <= ticks; i++) {
@@ -177,11 +180,11 @@
       `;
     }
 
-    // RNCP target level line
+    // RNCP target level line (anchored on LEFT side so it never collides with final WE II point)
     const yGate = yOf(rm.targetXP);
     const gateHtml = `
       <line x1="${pad.left}" y1="${yGate}" x2="${W - pad.right}" y2="${yGate}" stroke="var(--chart-lvl)" stroke-width="1.2" stroke-dasharray="4 4" />
-      <text x="${W - pad.right}" y="${yGate - 5}" text-anchor="end" fill="var(--chart-lvl)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">LVL ${rm.targetLevel} (${fmt(rm.targetXP)})</text>
+      <text x="${pad.left + 8}" y="${yGate - 6}" text-anchor="start" fill="var(--chart-lvl)" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">LVL ${rm.targetLevel} GATE · ${fmt(rm.targetXP)} XP</text>
     `;
 
     // Supervisor milestone line
